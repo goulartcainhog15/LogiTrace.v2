@@ -1,0 +1,73 @@
+/* LogiTrace — 07-tables.css */
+
+/* ==========================================================================
+   Tables
+   ========================================================================== */
+
+.table-wrap{ overflow-x:auto; }
+table{ width:100%; border-collapse:collapse; font-size:13px; }
+thead th{
+  text-align:left;
+  font-family:var(--font-mono);
+  font-size:10.5px;
+  text-transform:uppercase;
+  letter-spacing:.07em;
+  color:var(--muted-2);
+  padding:0 12px 10px;
+  border-bottom:1px solid var(--border-soft);
+  white-space:nowrap;
+}
+tbody td{
+  padding:12px 12px;
+  border-bottom:1px solid var(--border-soft);
+  vertical-align:middle;
+}
+tbody tr:last-child td{ border-bottom:none; }
+tbody tr.clickable:hover{ background:var(--raised); cursor:pointer; }
+.cell-muted{ color:var(--muted); }
+
+.empty-row td{
+  padding:34px 12px;
+  text-align:center;
+  color:var(--muted-2);
+}
+
+
+/* Search box (Incident Dashboard / All Deliveries) */
+.search-box{
+  position:relative;
+  min-width:220px;
+}
+.search-input{
+  width:100%;
+  background:var(--ink);
+  border:1px solid var(--border);
+  border-radius:999px;
+  padding:9px 36px 9px 14px;
+  color:var(--text);
+  font-size:12.5px;
+  transition:border-color .12s ease, background .12s ease;
+}
+.search-input::placeholder{ color:var(--muted-2); }
+.search-input:hover{ border-color:var(--raised-2); }
+.search-input:focus{
+  border-color:var(--amber);
+  background:var(--raised);
+  outline:none;
+}
+.search-icon{
+  position:absolute;
+  right:12px;
+  top:50%;
+  transform:translateY(-50%);
+  font-size:13px;
+  color:var(--muted-2);
+  pointer-events:none;
+}
+
+tr.row-hidden{ display:none; }
+tr.row-highlight{ animation:row-flash 1.6s ease-out; }
+@keyframes row-flash{
+  0%{ background:rgba(242,169,59,.28); }
+  100%{ background:transparent; }
+}

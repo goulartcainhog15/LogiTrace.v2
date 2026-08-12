@@ -1,0 +1,30 @@
+/* LogiTrace — 11-empty-reference.css */
+
+/* ==========================================================================
+   Empty states
+   ========================================================================== */
+
+.empty-state{
+  text-align:center;
+  padding:48px 20px;
+  color:var(--muted);
+}
+.empty-state .es-title{ font-weight:600; color:var(--text); margin-bottom:6px; }
+.empty-state .es-body{ font-size:12.5px; max-width:34ch; margin:0 auto; }
+
+.user{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Times New Roman', Times, serif;
+  padding-top: 100px;
+  color: wheat;
+}
+
+
+/* ==========================================================================
+   Reference table (incident classification)
+   ========================================================================== */
+
+.classify-table td, .classify-table th{ font-size:12.5px; }
+.classify-table .num{ font-family:var(--font-mono); color:var(--muted-2); }

@@ -1,0 +1,68 @@
+/* LogiTrace — 06-layout.css */
+
+/* ==========================================================================
+   Layout helpers
+   ========================================================================== */
+
+.grid{ display:grid; gap:16px; }
+.grid-cols-2{ grid-template-columns:repeat(5, 1fr); }
+.grid-cols-3{ grid-template-columns:repeat(3, 1fr); }
+@media (max-width:900px){ .grid-cols-2, .grid-cols-3{ grid-template-columns:1fr; } }
+
+.stat-row{ display:grid; grid-template-columns:repeat(2,1fr); gap:14px; margin-bottom:22px; }
+@media (max-width:900px){ .stat-row{ grid-template-columns:repeat(2,1fr); } }
+
+.stat-card{
+  background:var(--surface);
+  border:1px solid var(--border-soft);
+  border-radius:var(--radius-md);
+  padding:16px 16px;
+  display: flex;
+  align-items: center;
+}
+.stat-card .stat-value{
+  font-family:var(--font-display);
+  font-size:50px;
+  font-weight:700;
+  padding-left: 60px;
+}
+.stat-card .stat-label{
+  padding-left: 60px;
+  font-size:25px;
+  color:var(--muted);
+  margin-top:4px;
+}
+.stat-card.accent-amber .stat-value{ color:var(--amber); }
+.stat-card.accent-red .stat-value{ color:var(--incident); }
+.stat-card.accent-green .stat-value{ color:var(--delivered); }
+
+.panel{
+  background:var(--surface);
+  border:1px solid var(--border-soft);
+  border-radius:var(--radius-lg);
+  padding:20px;
+  margin-bottom:20px;
+}
+.panel-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:16px;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.panel-head h2{
+  font-family:var(--font-display);
+  font-size:16px;
+  margin:0;
+}
+.panel-head .ph-sub{ font-size:12px; color:var(--muted); margin-top:2px; }
+
+.section-eyebrow{
+  font-family:var(--font-mono);
+  font-size:10.5px;
+  text-transform:uppercase;
+  letter-spacing:.1em;
+  color:var(--muted-2);
+}
+

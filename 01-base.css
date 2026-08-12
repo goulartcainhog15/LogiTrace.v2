@@ -1,0 +1,174 @@
+/* LogiTrace — 01-base.css */
+
+/* ==========================================================================
+   Waypoint — Delivery Tracking & Incident Reporting
+   Token system
+   Color   ink #0E1826 · surface #16233A · raised #1D3050 · border #2A3F60
+           text #EAF0FA · muted #8FA3C4 · amber #F2A93B · cyan #4FC3D9
+           purple #9C8CF0 · green #3FBE8B · red #E5586A
+   Type    Display/brand: Space Grotesk · Body/UI: IBM Plex Sans
+           Data/codes/timestamps: IBM Plex Mono
+   Signature: the "checkpoint rail" — a stepped line of nodes
+   (Pending → Arrival → Queueing → Unloading → Delivered) that appears on
+   every delivery card. An incident snaps the rail and turns it red,
+   visualizing the spec's own language: "the linear tracking loop is broken".
+   ========================================================================== */
+
+:root{
+  --ink:#0E1826;
+  --surface:#16233A;
+  --raised:#1D3050;
+  --raised-2:#243A5E;
+  --border:#2A3F60;
+  --border-soft:#20304A;
+  --text:#EAF0FA;
+  --muted:#8FA3C4;
+  --muted-2:#5E7396;
+
+  --pending:#5C7093;
+  --arrival:#4FC3D9;
+  --queueing:#F2A93B;
+  --unloading:#9C8CF0;
+  --checking:#4FE0C0;
+  --delivered:#3FBE8B;
+  --incident:#E5586A;
+
+  --amber:#F2A93B;
+  --amber-ink:#2A1D08;
+
+  --radius-sm:6px;
+  --radius-md:10px;
+  --radius-lg:16px;
+
+  --shadow-1: 0 1px 2px rgba(0,0,0,.35);
+  --shadow-2: 0 12px 32px rgba(4,8,18,.45);
+
+  --font-display:'Space Grotesk', sans-serif;
+  --font-body:'IBM Plex Sans', sans-serif;
+  --font-mono:'IBM Plex Mono', monospace;
+}
+
+*,*::before,*::after{ box-sizing:border-box; }
+
+html,body{ height:100%; }
+
+body{
+  margin:0;
+  background:
+    radial-gradient(1200px 600px at 85% -10%, rgba(79,195,217,.08), transparent 60%),
+    radial-gradient(900px 500px at -10% 110%, rgba(242,169,59,.06), transparent 60%),
+    var(--ink);
+  color:var(--text);
+  font-family:var(--font-body);
+  font-size:14px;
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+
+button, input, select, textarea{ font-family:inherit; font-size:inherit; color:inherit; }
+button{ cursor:pointer; }
+a{ color:inherit; }
+
+::selection{ background:rgba(242,169,59,.35); }
+
+:focus-visible{
+  outline:2px solid var(--amber);
+  outline-offset:2px;
+  border-radius:4px;
+}
+
+@media (prefers-reduced-motion: reduce){
+  *{ animation-duration:.001ms !important; transition-duration:.001ms !important; }
+}
+
+.mono{ font-family:var(--font-mono); }
+.hidden{ display:none !important; }
+
+
+/* ==========================================================================
+   Theme toggle (Light Mode / Dark Mode)
+   ========================================================================== */
+
+.login-top-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  margin-bottom:26px;
+}
+.login-top-row .brand-mark{ margin-bottom:0; }
+
+.sidebar-foot{ display:flex; flex-direction:column; gap:10px; }
+.sidebar-foot .theme-toggle{ width:100%; justify-content:center; }
+
+.theme-toggle{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  height:38px;
+  padding:3px 16px 3px 3px;
+  border-radius:999px;
+  border:1px solid var(--border);
+  background:var(--raised);
+  cursor:pointer;
+  transition:background .25s ease, border-color .25s ease;
+}
+.theme-toggle:hover{ border-color:var(--raised-2); }
+.theme-toggle .tt-track{
+  width:32px;
+  height:32px;
+  border-radius:50%;
+  background:var(--ink);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:15px;
+  flex-shrink:0;
+  transition:background .25s ease, transform .25s ease;
+}
+.theme-toggle.theme-light .tt-track{ background:#FFE9B8; }
+.theme-toggle .tt-text{
+  font-family:var(--font-mono);
+  font-size:10.5px;
+  font-weight:600;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  color:var(--muted);
+  white-space:nowrap;
+}
+.theme-toggle.theme-light .tt-text{ color:#8A6A1E; }
+
+
+/* ==========================================================================
+   Light theme palette override
+   ========================================================================== */
+
+body.theme-light{
+  --ink:#F3F6FB;
+  --surface:#FFFFFF;
+  --raised:#EEF2F8;
+  --raised-2:#E1E8F2;
+  --border:#D7DEEA;
+  --border-soft:#E6EBF3;
+  --text:#16233A;
+  --muted:#5A6D8C;
+  --muted-2:#8496B5;
+}
+
+body.theme-light .topbar{
+  background:rgba(255,255,255,.86);
+}
+
+body.theme-light .modal-backdrop{
+  background:rgba(120,132,156,.35);
+}
+
+body.theme-light .login-brandside{
+  background:
+    linear-gradient(180deg, rgba(243,246,251,0) 0%, rgba(243,246,251,.92) 100%),
+    var(--surface);
+}
+
+body.theme-light .hero-rail .rail-node .rn-label{ color:var(--muted); }
+
+body.theme-light ::selection{ background:rgba(242,169,59,.45); }

@@ -1,0 +1,86 @@
+/* LogiTrace — 09-delivery-cards.css */
+
+/* ==========================================================================
+   Delivery cards (driver view)
+   ========================================================================== */
+
+.delivery-card{
+  background:var(--surface);
+  border:1px solid var(--border-soft);
+  border-radius:var(--radius-lg);
+  padding:18px;
+  margin-bottom:14px;
+}
+.delivery-card.is-incident{ border-color:rgba(229,88,106,.4); }
+
+.dc-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:14px;
+  margin-bottom:16px;
+  flex-wrap:wrap;
+}
+
+.dc-top-actions{
+  display:flex;
+  align-items:center;
+  gap:30px;
+  margin-left:auto;
+}
+
+.incident-x-btn{
+  background:transparent;
+  border:none;
+  color:var(--incident);
+  font-size:30px;
+  line-height:1;
+  padding:0 4px;
+  cursor:pointer;
+}
+
+.badge-group{
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+
+.incident-x-btn:hover{ color:#ff8a98; }
+
+.dc-title{ font-weight:600; font-size:15px; }
+.dc-dr{ font-family:var(--font-mono); color:var(--muted); font-size:12px; margin-top:2px; }
+
+.dc-rail{ margin:18px 0 16px; }
+
+.dc-foot{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  padding-top:14px;
+  border-top:1px solid var(--border-soft);
+}
+.dc-timestamps{
+  display:flex;
+  flex-wrap:wrap;
+  gap:14px;
+  font-size:11.5px;
+  color:var(--muted-2);
+}
+.dc-timestamps span b{ color:var(--muted); font-family:var(--font-mono); font-weight:500; }
+
+.dc-actions{ display:flex; gap:8px; flex-wrap:wrap; }
+
+.incident-flag{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  background:rgba(229,88,106,.08);
+  border:1px solid rgba(229,88,106,.3);
+  border-radius:var(--radius-sm);
+  padding:10px 12px;
+  font-size:12.5px;
+  color:#ffb6c0;
+  margin-top:12px;
+}
